@@ -2,15 +2,14 @@
 // DEFINO CD
 //CD FELIPE
 clear all
-cd "C:\Users\nicus\OneDrive\Desktop\Stata"
-//C:\Users\ASUS\Desktop\FCEA\desigualdad_y_pobreza\Stata\entrega_final
+cd "C:\Users\ASUS\Desktop\R\Repos en GitHub\desigualdad_y_pobreza\entrega_desigualdad_y_pobreza"
 
 * paquetes que vamos a usar (una sola vez)
-
+/*
 ssc install ineqdeco
 ssc install povdeco
 ssc install conindex
-
+*/
 // LEO LOS ARCHIVOS EN CD
 ls
 // CARGO LAS BD
@@ -692,3 +691,10 @@ restore
 //E
 //PONER ALGO DE LOS SEMINARIOS DE REDISTRIBUCION
 //PONER UNA OPINION O REFLEXION PRO
+
+graph use "GIC.gph"
+graph export "GIC.pdf", replace
+
+* Abrir y exportar curva_lorenz.gph
+graph use "curva_lorenz.gph"
+graph export "curva_lorenz.pdf", replace
