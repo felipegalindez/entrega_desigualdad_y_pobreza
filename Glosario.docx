@@ -1,0 +1,74 @@
+Glosario de variables construidas
+
+Variables creadas en el do-file a partir de la ECH (primer semestre de 2025 y 2026). Todas las estimaciones usan el ponderador `w_sem`.
+
+## Personas
+
+| Variable | Definición |
+|---|---|
+| `mujer` | 1 si `e26 == 2`; 0 si es hombre |
+| `edad_tramos` | 1: <7, 2: 7-17, 3: 18-24, 4: 25-60, 5: >60 |
+| `secundaria_completa` | Solo para mayores de 18. 1 si finalizó media superior (`e201_1c` o `e201_1d`); 0 si no |
+| `empleado` | 1 si `pobpcoac == 2` (ocupado); 0 si no. Missing para menores de 16 |
+| `aporta` | 1 si aporta a una caja de jubilaciones en el empleo principal (`f82`) o secundario (`f96`); 0 si no. Solo ocupados |
+| `tipo_empleo` | 0 informal; 1 formal (`aporta == 1`) |
+| `declara_asc_afro_entre_otras` | 1 si declara ascendencia afro (`e29_1 == 1`), sea o no la principal |
+| `declara_asc_afro_principal` | 1 si la ascendencia principal es afro, o si es la única que declara |
+| `estudia_hoy` | 1 si asiste a un centro educativo (`e49 == 3`) |
+| `entre_15_24` | 1 si tiene entre 15 y 24 años |
+| `estudia_o_trabaja` | Solo 15-24 años. 1 si estudia o trabaja; 0 si no estudia ni trabaja (NINI) |
+
+## Hogares
+
+| Variable | Definición |
+|---|---|
+| `menor_edad_hogar` | Edad mínima entre los miembros del hogar (auxiliar) |
+| `hogar_con_menor` | 1 si el hogar tiene al menos un menor de 18 años |
+| `hogar_con_nino` | 1 si el hogar tiene al menos un menor de 7 años |
+| `sexo_jefe_hogar` | Sexo del jefe/a de hogar (0 hombre, 1 mujer), asignado a todos los miembros |
+| `tipologia_sexo_menor` | 1: jefe hombre sin menores; 2: jefe hombre con menores; 3: jefa mujer sin menores; 4: jefa mujer con menores |
+| `tipologia_sexo_niveled` | Combina sexo del jefe y educación secundaria de la persona (no del jefe) |
+
+## Ingresos
+
+| Variable | Definición |
+|---|---|
+| `ylab`, `ylab_def` | Ingreso laboral individual (`pt4` si es positivo, sin servicio doméstico). Nominal y deflactado |
+| `ylabh`, `ylabh_def` | Suma del ingreso laboral de los miembros del hogar |
+| `yph`, `yph_def` | Ingreso del hogar (`yda_svl`). Nominal y deflactado |
+| `ypc`, `ypc_def` | Ingreso per cápita del hogar (`yph / ht19`). Nominal y deflactado |
+| `prop_y`, `prop_y_def` | Ingreso laboral del hogar sobre el ingreso total del hogar |
+| `quintil_ing` | Quintil de `ypc_def`, calculado por año y sin servicio doméstico |
+| `quintil_yph` | Quintil de `yph_def` |
+
+## Pobreza
+
+| Variable | Definición |
+|---|---|
+| `lp_17deflct` | Línea de pobreza deflactada (`lp_17 * deflct`) |
+| `pobre_pct` | 100 si `yph_def` es menor que la línea; 0 si no. Su media da el porcentaje de pobres |
+| `c_*` | Dummies de pertenencia a cada subgrupo, para el gráfico de composición de la pobreza: `c_mujer`, `c_menor7`, `c_7_17`, `c_18_24`, `c_25_60`, `c_mayor60`, `c_sec_comp`, `c_hog_menor`, `c_hog_nino`, `c_jefa`, `c_jefe_sin`, `c_jefe_con`, `c_jefa_sin`, `c_jefa_con`, `c_afro`, `c_informal` |
+
+## Desigualdad y gráficos
+
+| Variable | Definición |
+|---|---|
+| `ypc_w_25`, `ypc_w_26` | Ingreso per cápita por ponderador (para sumar ingreso expandido) |
+| `q_25`, `q_26` | Quintiles de `ypc_def` por año |
+| `c_25`, `c_26` | Percentiles de `ypc_def` por año (top 10%, top 1%, bottom 40%) |
+| `pc25`, `pc26`, `pc` | Percentil de ingreso por año y unificado (curva de incidencia del crecimiento) |
+| `gic` | Crecimiento real por percentil: `100 * (ypc_def2026 / ypc_def2025 - 1)` |
+| `w_acum`, `pob_share` | Población acumulada (en peso y en proporción), eje x de Lorenz |
+| `y_w`, `y_acum`, `lorenz` | Ingreso ponderado, acumulado y proporción acumulada, eje y de Lorenz |
+
+## Escalares
+
+| Escalar | Contenido |
+|---|---|
+| `fgt0_*`, `fgt1_*`, `fgt2_*` | Índices FGT (incidencia, brecha, severidad) en % |
+| `gini_*` | Gini |
+| `ge_0_*`, `ge_1_*`, `ge_2_*` | Índices de entropía generalizada |
+| `atk05_*`, `atk1_*`, `atk2_*` | Índices de Atkinson con ε = 0,5; 1; 2 |
+| `sh_q1_*` a `sh_q5_*`, `sh_top10_*`, `sh_top1_*`, `sh_bot40_*` | Participación en el ingreso por quintil, top 10%, top 1% y bottom 40% |
+| `media_2025`, `media_2026`, `cm` | Ingreso medio por año y crecimiento medio (%) |
+Este glosario fue facilitado gracias a la IA.
